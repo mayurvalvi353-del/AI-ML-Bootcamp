@@ -1383,7 +1383,7 @@ ad = degrees(ar)
 print(ad == 90)
 print(ar == pi / 2.)
 print(sin(ar) / cos(ar) == tan(ar))
-print(asin(sin(ar)) == ar)'''
+print(asin(sin(ar)) == ar)
 
 #Number Guessing Game - Mini Project
 import random
@@ -1404,3 +1404,132 @@ while True :
         print(f"Correct! You guessed it in {attempts} attempts.")
         break
 
+#Mini Project - Calculator App
+def main_menu() :
+    print("-"*40)
+    print("Please Choose an Option below :\n1. Addition\n2. Subtraction\n3. Multiplication\n4. Division\n5. Average\n6. Exit")
+    print("-"*40)
+
+def addition():
+    sum = 0
+    while True :
+        num = int(input("Please Enter number (-1 to stop) : "))
+        if num == -1 :
+            break
+        sum += num
+    return sum
+
+def subtract():
+    num = int(input("Please Enter number (-1 to stop) : "))
+    num2 = int(input("Please Enter number less than Previous number (-1 to stop) : "))
+    difference = num - num2
+    return difference
+
+def multiply() :
+    product = 1
+    while True :
+        num = int(input("Please Enter number (-1 to stop) : "))
+        if num == -1 :
+            break
+        product *= num
+    return product
+
+def division():
+    num = int(input("Please Enter the first number : "))
+    num2 = int(input("Please Enter the Second number less than Previous number : "))
+    if num == 0 :
+         print("Error : Cannot Divide by zero.")
+    else :
+        quotient = num / num2
+    return quotient
+
+def average():
+    numbers = []
+    while True :
+        num = int(input("Enter the number (-1 to stop) : "))
+        if num == -1 :
+            break
+        numbers.append(num)
+    avg = sum(numbers) / len(numbers)
+    return avg
+             
+
+while True :
+    main_menu()
+    choice = int(input("Enter the choice (1, 2, 3, 4, 5, 6) : "))
+    print("-"*40)
+
+    if choice == 1 :
+        result = addition()
+        print("-"*40)
+        print(f"Sum of all Values : {result}")
+
+    if choice == 2 :
+            result = subtract()
+            print("-"*40)
+            print(f"Difference of all Values : {result}")
+    
+    if choice == 3 :
+            result = multiply()
+            print("-"*40)
+            print(f"Product of all Values : {result}")
+    
+    if choice == 4 :
+                result = division()
+                print("-"*40)
+                print(f"Quotient of all Values : {result}")                
+
+    if choice == 5 :
+                result = average()
+                print("-"*40)
+                print(f"Average of all Values : {result}")
+                    
+    if choice == 6 :
+         break
+
+
+from random import random
+
+for count in range(5) :
+    print(random())
+
+for count in range(5) :
+    print(random()*100)
+
+from random import random, seed
+
+seed(0)
+
+for i in range(5) :
+    print(random()*100)
+
+from random import randrange, randint
+
+print(randrange(11), end = " ")
+print(randrange(0, 11), end = " ")
+print(randrange(0, 11, 1), end = " ")
+print(randint(0, 11))
+
+from random import choice, sample, seed
+
+my_list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+seed(0)
+print(choice(my_list))
+print(sample(my_list, 5))
+print(sample(my_list, 10))
+
+from platform import platform, machine, processor, system, version
+print(platform())
+print(platform(1))
+print(platform(0, 1))
+print(machine())
+print(processor())
+print(system())
+print(version())
+
+from platform import python_implementation, python_version_tuple
+print(python_implementation())
+print(python_version_tuple())
+
+for atr in python_version_tuple() :
+    print(atr, end = ".")'''
