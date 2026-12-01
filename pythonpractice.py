@@ -1404,6 +1404,8 @@ while True :
         print(f"Correct! You guessed it in {attempts} attempts.")
         break
 
+'''
+'''
 #Mini Project - Calculator App
 def main_menu() :
     print("-"*40)
@@ -1485,10 +1487,9 @@ while True :
                 print(f"Average of all Values : {result}")
                     
     if choice == 6 :
-         break
+         break'''
 
-
-from random import random
+'''from random import random
 
 for count in range(5) :
     print(random())
