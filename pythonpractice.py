@@ -1534,3 +1534,57 @@ print(python_version_tuple())
 
 for atr in python_version_tuple() :
     print(atr, end = ".")'''
+
+#OOPS 
+
+'''class MyFirstClass :
+    pass
+
+myFirstClassObj = MyFirstClass()  # () => default constructor'''
+'''
+() calls the constructor of the class, 
+Constructor constructs the memory address to assign methods and properties defined in a class,
+MyFirstClass - tells which data type's object should be created,
+MyFirstClass() - collectively creates a object and stores a memory address 
+= The memory address is given to the variable on left using assignment operator
+myFirstClassObj is the variable storing the object's location, so this can be called 
+as an Object now.
+'''
+'''
+print("myFirstClassObj : ", myFirstClassObj)
+print("type of myFirstClassObj : ", type(myFirstClassObj))
+
+#Stack
+
+stack = []
+
+def push(val) :
+    stack.append(val)
+
+def pop():
+    val = stack[-1]
+    del stack[-1]
+    return val
+
+push(3)
+print(stack)
+push(2)
+print(stack)
+push(1)
+print(stack)
+print(pop())
+print(stack)
+print(pop())
+print(stack)
+print(pop())
+print(stack)
+
+class Stack :
+    def __init__(self) :
+        print("This is constructor from the Stack!")
+        pass
+
+print("---------------------------------------------")
+stackObj = Stack()
+print("---------------------------------------------")'''
+
