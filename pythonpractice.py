@@ -1577,14 +1577,66 @@ print(stack)
 print(pop())
 print(stack)
 print(pop())
-print(stack)
+print(stack)'''
 
 class Stack :
     def __init__(self) :
-        print("This is constructor from the Stack!")
-        pass
+        print("This is constructor from Stack!")
+        self.stack_list = []
 
+    def push(self, item) :
+        self.stack_list.append(item)
+
+    def pop(self) :
+        deleted = self.stack_list[-1]
+        del self.stack_list[-1]
+        return deleted
+
+    def print(self) :
+        print(f"Stack : {self.stack_list}  Length : {len(self.stack_list)}")
+
+'''print("---------------------------------------------")
+stack = Stack()
+stack.print()
+stack.push(10)
+stack.push(20)
+stack.push(30)
+stack.print()
+
+val = stack.pop()
+stack.print()
 print("---------------------------------------------")
-stackObj = Stack()
-print("---------------------------------------------")'''
+
+stack1 = Stack()
+stack1.push(stack.pop())
+stack1.print()
+stack.print()
+
+class Addingstack(Stack) :
+    def __init__(self) :
+        super().__init__()
+        self.__sum = 0
+
+    def get_sum(self) :
+        return self.__sum
+
+    def push(self, item) :
+        self.__sum += item
+        super().push(item)
+
+    def pop(self) :
+        item = self.stack_list[-1]
+        self.__sum -= item
+        return super().pop()
+
+newAddingStackObj = Addingstack()
+newAddingStackObj.push(100)
+newAddingStackObj.push(200)
+newAddingStackObj.push(300)
+newAddingStackObj.print()
+print(newAddingStackObj.get_sum())
+newAddingStackObj.pop()
+newAddingStackObj.print()
+print(newAddingStackObj.get_sum())'''
+
 
