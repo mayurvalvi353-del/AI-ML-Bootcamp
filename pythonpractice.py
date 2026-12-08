@@ -1610,9 +1610,9 @@ print("---------------------------------------------")
 stack1 = Stack()
 stack1.push(stack.pop())
 stack1.print()
-stack.print()
+stack.print()'''
 
-class Addingstack(Stack) :
+'''class Addingstack(Stack) :
     def __init__(self) :
         super().__init__()
         self.__sum = 0
@@ -1637,6 +1637,122 @@ newAddingStackObj.print()
 print(newAddingStackObj.get_sum())
 newAddingStackObj.pop()
 newAddingStackObj.print()
-print(newAddingStackObj.get_sum())'''
+print(newAddingStackObj.get_sum())
+newAddingStackObj.a = 20
+newAddingStackObj.b = 30
+print(newAddingStackObj.a)
+#del newAddingStackObj.a
+print(newAddingStackObj.a)
+newAddingStackObj.a = 40
+print(newAddingStackObj.a)
+print(newAddingStackObj.b)
+print("-----------------------------------")
+print(f"obj.__dict__ : {newAddingStackObj.__dict__}")'''
 
 
+'''class Student :
+    count = 0
+    def __init__(self) :
+        Student.count += 1
+        self.name = ""
+        self.age = 0
+
+    def print(self) :
+        print(f"Name : {self.name}, Age : {self.age}")
+
+ankit = Student()
+ankit.name = "Ankit"
+ankit.age = 20
+
+print(ankit.__dict__)
+print(f"Students created : {Student.count}")
+
+abhishek = Student()
+abhishek.name = "Abhishek"
+abhishek.age = 21
+
+print(abhishek.__dict__)
+print(f"Students created : {Student.count}")
+
+mayur = Student()
+mayur.name = "Mayur"
+mayur.age = 22
+
+print(mayur.__dict__)
+print(f"Students created : {Student.count}")
+
+dhruv = Student()
+dhruv.name = "Dhruv"
+dhruv.age = 23
+
+print(dhruv.__dict__)
+print(f"Students created : {Student.count}")'''
+
+'''class Student :
+    __count = 0
+    def __init__(self) :
+        Student.__count += 1
+        self.name = ""
+        self.age = 0
+
+    def print(self) :
+        print(f"Name : {self.name}, Age : {self.age}")
+
+ankit = Student()
+ankit.name = "Ankit"
+ankit.age = 20
+
+print(ankit.__dict__)
+print(f"Students created : {ankit._Student__count}")
+
+abhishek = Student()
+abhishek.name = "Abhishek"
+abhishek.age = 21
+
+print(abhishek.__dict__)
+print(f"Students created : {abhishek._Student__count}")
+
+mayur = Student()
+mayur.name = "Mayur"
+mayur.age = 22
+
+print(mayur.__dict__)
+print(f"Students created : {mayur._Student__count}")
+
+dhruv = Student()
+dhruv.name = "Dhruv"
+dhruv.age = 23
+
+print(dhruv.__dict__)
+print(f"Students created : {dhruv._Student__count}")
+
+print(Student.__dict__)'''
+
+class Student :
+    __count = 0
+    def __init__(self, name, age) :
+        if name == "" :
+            name = "EmptyName"
+        Student.__count += 1
+        self.name = name
+        self.age = age
+
+    def print(self) :
+        print(f"Name : {self.name}, Age : {self.age}")
+
+ankit = Student("Ankit", 20)
+
+print(ankit.__dict__)
+print(f"Students created : {ankit._Student__count}")
+
+abhishek = Student("Abhishek", 21)
+
+print(abhishek.__dict__)
+print(f"Students created : {abhishek._Student__count}")
+
+try :
+    mayur = Student()
+    print(mayur.__dict__)
+
+except :
+    print("The mayur Object is not created yet!")
