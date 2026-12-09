@@ -1579,7 +1579,7 @@ print(stack)
 print(pop())
 print(stack)'''
 
-class Stack :
+'''class Stack :
     def __init__(self) :
         print("This is constructor from Stack!")
         self.stack_list = []
@@ -1593,7 +1593,7 @@ class Stack :
         return deleted
 
     def print(self) :
-        print(f"Stack : {self.stack_list}  Length : {len(self.stack_list)}")
+        print(f"Stack : {self.stack_list}  Length : {len(self.stack_list)}")'''
 
 '''print("---------------------------------------------")
 stack = Stack()
@@ -1728,7 +1728,7 @@ print(f"Students created : {dhruv._Student__count}")
 
 print(Student.__dict__)'''
 
-class Student :
+'''class Student :
     __count = 0
     def __init__(self, name, age) :
         if name == "" :
@@ -1755,4 +1755,34 @@ try :
     print(mayur.__dict__)
 
 except :
-    print("The mayur Object is not created yet!")
+    print("The mayur Object is not created yet!")'''
+
+class Student :
+    __count = 0
+    def __init__(self, name, age) :
+        if name == "" :
+            name = "EmptyName"
+        Student.__count += 1
+        self.name = name
+        self.age = age
+
+    def print(self) :
+        print(f"Name : {self.name}, Age : {self.age}")
+
+ankit = Student("Ankit", 20)
+
+
+abhishek = Student("Abhishek", 21)
+
+print("Is name existing in ankit object :", hasattr(ankit, "name"))
+print("Is name existing in abhishek object :", hasattr(abhishek, "name"))
+
+if hasattr(ankit, "name") :
+    print("Name :", ankit.name)
+else :
+    print("Name doesn't exist for Ankit!")
+
+if hasattr(ankit, "abc") :
+    print("Name :", ankit.abc)
+else :
+    print("abc doesn't exist for Ankit!")
