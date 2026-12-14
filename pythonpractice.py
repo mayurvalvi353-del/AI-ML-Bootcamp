@@ -1755,7 +1755,7 @@ try :
     print(mayur.__dict__)
 
 except :
-    print("The mayur Object is not created yet!")'''
+    print("The mayur Object is not created yet!")
 
 class Student :
     __count = 0
@@ -1786,3 +1786,13 @@ if hasattr(ankit, "abc") :
     print("Name :", ankit.abc)
 else :
     print("abc doesn't exist for Ankit!")
+
+
+print(f"{random()*10000000000000 :.0f}")
+from random import random
+
+customer = {}
+customer["Account No."] = f"{random()*10000000000000 :.0f}"
+for key, value in customer.items() :
+    print(f"{key} : {value}")'''
+
