@@ -1796,3 +1796,100 @@ customer["Account No."] = f"{random()*10000000000000 :.0f}"
 for key, value in customer.items() :
     print(f"{key} : {value}")'''
 
+'''
+class MyClass :
+    test = "This is a Test!"
+    def __init__(self) :
+        self.a = 0
+
+    def method(self, b) :
+        print("Method is executing for a :", self.a)
+        self.b = b
+        print("b :", self.b)
+        self.a = self.a + self.b
+        print("a :", self.a)
+        self.second_method()
+
+    def second_method(self):
+        print("From Second method !")
+
+    def visible(self):
+        print("Visible !")
+
+    def __hidden(self) :
+        print("Hidden !")
+
+obj = MyClass()
+obj.a = 10
+
+print(obj.__name__)
+print(MyClass.__name__)
+print(type(obj).__name__)
+
+obj.method(1)
+
+obj.visible()
+try :
+    obj.__hidden()
+except :
+    print("Failed to call hidden method !")
+finally :
+    obj._MyClass__hidden()  #Name Mangling
+
+print(obj.__dict__)
+print(MyClass.__dict__)
+
+obj.c = 30
+print("c :", obj.c)
+
+obj1 = MyClass()
+obj1.a = 100
+obj1.method(2)
+
+print(obj.__module__)
+print(MyClass.__module__)
+
+class SuperOne :
+    pass
+
+class SuperTwo :
+    pass
+
+class Sub(SuperOne, SuperTwo) :
+    pass
+
+print(SuperOne.__bases__)
+print(SuperTwo.__bases__)
+print(Sub.__bases__)
+
+def printBases(cls):
+    print("( ", end = '')
+    for x in cls.__bases__ :
+        print(x.__name__, end = ' ')
+    print(')')
+
+printBases(SuperOne)
+printBases(SuperTwo)
+printBases(Sub)
+
+class MyClass :
+    pass
+obj = MyClass()
+obj.a = 1
+obj.b = 2
+obj.i = 3
+obj.ireal = 3.5
+obj.integer = 4
+obj.z = 5
+
+def incIntsI(obj) :
+    for name in obj.__dict__.keys():
+        if name.startswith('i') :
+            val = getattr(obj, name)
+            if isinstance(val, int) :
+                setattr(obj, name, val + 1)
+
+print(obj.__dict__)
+incIntsI(obj)
+print(obj.__dict__)'''
+
