@@ -1891,5 +1891,73 @@ def incIntsI(obj) :
 
 print(obj.__dict__)
 incIntsI(obj)
-print(obj.__dict__)'''
+print(obj.__dict__)
 
+
+class Star:
+    def __init__(self, name, galaxy):
+        self.name = name
+        self.galaxy = galaxy
+
+    def __str__(self):
+        return f"Name : {self.name}, Galaxy : {self.galaxy}"
+
+sun = Star("Sun", "Milky Way")
+print(sun)
+
+
+class Vehicle :
+    pass
+
+class LandVehicle(Vehicle) :
+    pass
+
+class TrackedVehicle(LandVehicle):
+    pass
+
+for cls1 in [Vehicle, LandVehicle, TrackedVehicle] :
+    for cls2 in [Vehicle, LandVehicle, TrackedVehicle] :
+        print(issubclass(cls1, cls2), end="\t")
+    print()
+
+my_vehicle = Vehicle()
+my_landvehicle = LandVehicle()
+my_trackedvehicle = TrackedVehicle()
+
+for obj in [my_vehicle, my_landvehicle, my_trackedvehicle] :
+    for cls in [Vehicle, LandVehicle, TrackedVehicle] :
+        print(isinstance(obj, cls), end="\t")
+    print()
+
+class SampleClass :
+    def __init__(self, val):
+        self.val = val
+
+obj_1 = SampleClass(0)
+obj_2 = SampleClass(2)
+obj_3 = obj_1
+
+obj_3.val += 1
+
+print(obj_1 is obj_2)
+print(obj_2 is obj_3)
+print(obj_3 is obj_1)
+
+print(obj_1.val, obj_2.val, obj_3.val)
+
+string_1 = "Mary had a little "
+string_2 = "Mary had a little lamb"
+string_1 += "lamb"
+print(string_1 == string_2, string_1 is string_2)
+
+class Vehicle :
+    def __init__(self):
+        self.type = ""
+        self.registration = ""
+
+class LandVehicle(Vehicle) :
+    def __init__(self):
+        super().__init__()
+        self.wheelNumber = 0
+
+car = LandVehicle()'''
