@@ -1,0 +1,9 @@
+Date,Account Number,Amount,Transaction Type,Details
+19-12-2026 12:23:02,BNK100003,1000.00,Deposit,Money deposited successfully
+19-12-2026 12:23:17,BNK100003,2000.00,Deposit,Money deposited successfully
+19-12-2026 12:23:32,BNK100003,500.00,Withdrawal,Money withdrawn successfully
+19-12-2026 12:27:53,BNK100003,1000.00,Transfer Debit,Transferred to BNK100004
+19-12-2026 12:27:53,BNK100004,1000.00,Transfer Credit,Received from BNK100003
+19-12-2026 12:36:18,BNK100003,1500.00,Withdrawal,Money withdrawn successfully
+19-12-2026 12:37:20,BNK100004,500.00,Withdrawal,Money withdrawn successfully
+19-12-2026 12:37:37,BNK100004,500.00,Withdrawal,Money withdrawn successfully
