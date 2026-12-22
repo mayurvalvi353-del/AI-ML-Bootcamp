@@ -1,14 +1,18 @@
 import random
+from datetime import datetime
+
 # ==========================================
 # ACCOUNT DATA
 # ==========================================
+
 accounts = []
 transactions = []
 feedback_list = []
-date = input("Enter Transaction Date (DD-MM-YYYY): ").strip()
+
 # ==========================================
 # COMMON FUNCTIONS
 # ==========================================
+
 def find_account(account_number):
     for account in accounts:
         if account["account_number"] == account_number:
@@ -16,28 +20,44 @@ def find_account(account_number):
     return None
 
 def verify_pin(account):
-    pin = input("Enter Security PIN: ")
+    pin = get_input("Enter Security PIN: ")
     if pin == account["pin"]:
         return True
     print("\nIncorrect PIN!")
     return False
 
 def get_amount():
-    try:
-        amount = float(input("Enter Amount: Rs. "))
-        if amount <= 0 or amount == float("inf") or amount != amount:
-            print("\nPlease enter a valid amount!")
-            return None
-        return round(amount, 2)
+    while True:
+        try:
+            amount = float(get_input("Enter Amount: Rs. "))
+            if (
+                amount > 0
+                and amount != float("inf")
+                and amount != float("-inf")
+                and amount == amount
+            ):
+                return round(amount, 2)
+            print("Invalid Amount! Enter an amount greater than zero.")
+        except ValueError:
+            print("Invalid Input! Please enter a numeric amount.")
 
-    except ValueError:
-        print("\nInvalid Amount!")
-        return None
+def get_input(prompt):
+    while True:
+        value = input(prompt).strip()
+        if value:
+            return value
+        print("This field cannot be empty! Please enter a value.")
 
 def record_transaction(account_number, amount, transaction_type, details):
+    date = datetime.now()
+    date = date.strftime("%d-%m-%Y")
+    time = datetime.now()
+    time = time.strftime("%H:%M:%S")
+
     transaction = {
         "account_number": account_number,
         "date": date,
+        "time" : time,
         "amount": amount,
         "type": transaction_type,
         "details": details
@@ -45,57 +65,108 @@ def record_transaction(account_number, amount, transaction_type, details):
     transactions.append(transaction)
 
 # ==========================================
+# INPUT VALIDATION FUNCTIONS
+# ==========================================
+
+def get_name():
+    while True:
+        name = get_input("Full Name: ")
+        if all(char.isalpha() or char.isspace() for char in name):
+            return name
+        print("Invalid Name! Please enter letters only.")
+
+def get_contact():
+    while True:
+        contact = get_input("Contact Number: ")
+        if contact.isdigit() and len(contact) == 10:
+            return contact
+        print("Invalid Contact Number! Enter exactly 10 digits.")
+
+def get_email():
+    while True:
+        email = get_input("Email: ")
+        if "@" in email and "." in email.split("@")[-1]:
+            return email
+        print("Invalid Email! Please enter a valid email address.")
+
+def get_address():
+    return get_input("Address: ")
+
+def get_age():
+    while True:
+        age = get_input("Age: ")
+        if age.isdigit() and int(age) >= 18:
+            return int(age)
+        print("Invalid Age! Age must be 18 or above.")
+
+def get_pin():
+    while True:
+        pin = get_input("Create 4-digit PIN: ")
+        if pin.isdigit() and len(pin) == 4:
+            return pin
+        print("Invalid PIN! Enter exactly 4 digits.")
+
+# ==========================================
 # 1. ACCOUNT CREATION
 # ==========================================
 
 def create_account():
-
     print("\n========== ACCOUNT CREATION ==========")
+    name = get_name()
+    while True:
+        contact = get_contact()
+        duplicate = False
+        for account in accounts:
+            if account["contact"] == contact:
+                duplicate = True
+                break
 
-    name = input("Full Name: ").strip()
-    contact = input("Contact Number: ").strip()
-    email = input("Email: ").strip()
-    address = input("Address: ").strip()
-    age = input("Age: ").strip()
-    pin = input("Create 4-digit PIN: ").strip()
+        if not duplicate:
+            break
+        print("Contact Number already registered! Enter another number.")
 
-    if not name or not contact or not email or not address:
+    while True:
+        email = get_email()
+        duplicate = False
+        for account in accounts:
+            if account["email"].lower() == email.lower():
+                duplicate = True
+                break
+        if not duplicate:
+            break
+        print("Email already registered! Enter another email.")
 
-        print("\nAll fields are required!")
-        return
+    address = get_address()
+    age = get_age()
+    pin = get_pin()
 
-    if not contact.isdigit() or len(contact) != 10:
+    # Generate unique account number
 
-        print("\nInvalid Contact Number!")
-        return
+    while True:
+        account_number = "BNK" + str(random.randint(100000, 999999))
+        if find_account(account_number) is None:
+            break
 
-    if "@" not in email or "." not in email.split("@")[-1]:
+    new_account = {
+        "account_number": account_number,
+        "name": name,
+        "contact": contact,
+        "email": email,
+        "address": address,
+        "age": age,
+        "pin": pin,
+        "balance": 0
+    }
 
-        print("\nInvalid Email Address!")
-        return
+    accounts.append(new_account)
 
-    if not age.isdigit() or int(age) < 18:
-
-        print("\nAge must be 18 or above!")
-        return
-
-    if not pin.isdigit() or len(pin) != 4:
-
-        print("\nPIN must contain exactly 4 digits!")
-        return
-
-    for account in accounts:
-
-        if account["contact"] == contact:
-
-            print("\nContact Number already registered!")
-            return
-
-        if account["email"].lower() == email.lower():
-
-            print("\nEmail already registered!")
-            return
-
+    print("\nAccount Created Successfully!")
+    print("----------------------------------------")
+    print("Account Holder:", name)
+    print("Account Number:", account_number)
+    print("Initial Balance: Rs. 0")
+    print("----------------------------------------")
+    print("Please remember your Account Number.")
 
     # Generate unique account number
 
@@ -129,8 +200,8 @@ def create_account():
 
 def login():
     print("\n========== LOGIN ==========")
-    account_number = input("Account Number: ").strip()
-    pin = input("Security PIN: ").strip()
+    account_number = get_input("Account Number: ")
+    pin = get_input("Security PIN: ")
     account = find_account(account_number)
     if account is None:
         print("\nAccount Not Found!")
@@ -268,25 +339,23 @@ def check_balance(account):
 # ==========================================
 
 def account_statement(account):
-    print("\n" + "-" * 65)
-    print("-" * 65)
+
+    print("\n" + "-" * 100)
+    print("-" * 100)
+
     print("\nOperation chosen: Account Statement\n")
-    if not verify_pin(account):
-        return
+
+    verify_pin(account)
 
     print(
         f"{'Date':<14}"
+        f"{'Time':<14}"
         f"{'Amount':<12}"
         f"{'Transaction type':<23}"
         f"{'Details'}"
     )
 
-    print(
-        f"{'-' * 10:<14}"
-        f"{'-' * 6:<12}"
-        f"{'-' * 17:<23}"
-        f"{'-' * 7}"
-    )
+    print("-" * 100)
 
     found = False
 
@@ -295,15 +364,15 @@ def account_statement(account):
             found = True
             print(
                 f"{transaction['date']:<14}"
-                f"{transaction['amount']:<12}"
+                f"{transaction['time']:<14}"
+                f"{transaction['amount']:<12.2f}"
                 f"{transaction['type']:<23}"
                 f"{transaction['details']}"
-            )           
-
+            )
     if not found:
-        print("\nNo Transactions Found!")
-    print("\n" + "-" * 65)
-    print("-" * 65)
+        print("No Transactions Found!")
+    print("\n" + "-" * 100)
+    print("-" * 100)
 
 # ==========================================
 # 8. UPDATE USER DETAILS
@@ -314,27 +383,48 @@ def update_details(account):
     if not verify_pin(account):
         return
     print("\nLeave blank to keep existing details.")
-    name = input("New Name: ").strip()
-    contact = input("New Contact: ").strip()
-    email = input("New Email: ").strip()
-    address = input("New Address: ").strip()
-    if contact:
+    # Update Name
+    while True:
+        name = input("New Name: ").strip()
+        if not name or all(char.isalpha() or char.isspace() for char in name):
+            break
+        print("Invalid Name! Please enter a valid name.")
+    # Update Contact
+    while True:
+        contact = input("New Contact: ").strip()
+        if not contact:
+            break
         if not contact.isdigit() or len(contact) != 10:
-            print("\nInvalid Contact Number!")
-            return
+            print("Invalid Contact! Enter exactly 10 digits.")
+            continue
+        duplicate = False
         for other in accounts:
             if other is not account and other["contact"] == contact:
-                print("\nContact Number Already Registered!")
-                return
-    if email:
+                duplicate = True
+                break
+        if duplicate:
+            print("Contact Number already registered!")
+            continue
+        break
+    # Update Email
+    while True:
+        email = input("New Email: ").strip()
+        if not email:
+            break
         if "@" not in email or "." not in email.split("@")[-1]:
-            print("\nInvalid Email!")
-            return
+            print("Invalid Email! Please enter a valid email.")
+            continue
+        duplicate = False
         for other in accounts:
             if other is not account and other["email"].lower() == email.lower():
-                print("\nEmail Already Registered!")
-                return
-
+                duplicate = True
+                break
+        if duplicate:
+            print("Email already registered!")
+            continue
+        break
+    # Update Address
+    address = input("New Address: ").strip()
     if name:
         account["name"] = name
     if contact:
@@ -391,6 +481,7 @@ def delete_account(account):
     if confirmation != "YES":
         print("\nAccount Deletion Cancelled!")
         return False
+
     accounts.remove(account)
     print("\nAccount Deleted Successfully!")
     print("Previous transaction records are retained during this session.")
@@ -410,7 +501,7 @@ def help_feedback():
     print("6. Contact Support")
     print("7. Submit Feedback")
     print("8. Back")
-    choice = input("\nChoose an option: ").strip()
+    choice = get_input("\nPlease choose an option: ")
     if choice == "1":
         print("\nSelect Account Creation and enter your details.")
     elif choice == "2":
@@ -426,10 +517,7 @@ def help_feedback():
         print("\nThis is an educational simulator.")
         print("No real bank support is connected.")
     elif choice == "7":
-        feedback = input("\nEnter your Feedback: ").strip()
-        if not feedback:
-            print("\nFeedback cannot be empty!")
-            return
+        feedback = get_input("\nEnter your Feedback: ")
         feedback_list.append(feedback)
         print("\nThank you for your Feedback!")
     elif choice == "8":
@@ -460,7 +548,7 @@ def account_dashboard(account):
         print("8. Delete Account")
         print("9. Logout")
         print("-" * 50)
-        choice = input("\nPlease choose an option: ").strip()
+        choice = get_input("\nPlease choose an option: ")
         if choice == "1":
             deposit_money(account)
         elif choice == "2":
