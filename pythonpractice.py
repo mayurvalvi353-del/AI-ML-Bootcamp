@@ -2250,5 +2250,80 @@ for (pz, ch) in [('calzone', 0), ('margerita', 110), ('mafia', 20)] :
     except TooMuchCheeseError as tmce :
         print(tmce, ':', tmce.cheese)
     except PizzaError as pe :
-        print(pe, ':', pe.pizza)'''
+        print(pe, ':', pe.pizza)
+
+मयूर = "Mayur"
+mayur = "मयूर"
+
+print(मयूर)
+print(mayur)
+
+the_string = "silly walks"
+for x in range(len(the_string)):
+    print(the_string[x], end = " ")
+
+the_string = "silly walks"
+for x in the_string:
+    print(x, end = " ")
+
+alpha = 'abcdef'
+print(alpha[1:3])
+print(alpha[3:])
+print(alpha[:3])
+print(alpha[3:-2])
+print(alpha[-3:4])
+print(alpha[::2])
+print(alpha[1::2])
+
+alphabet = 'abcdefghijklmnopqrstuvwxyz'
+print('f' in alphabet)
+print('F' in alphabet)
+print('1' in alphabet)
+print('ghi' in alphabet)
+print('Xyz' in alphabet)
+
+print('f' not in alphabet)
+print('F' not in alphabet)
+print('1' not in alphabet)
+print('ghi' not in alphabet)
+print('Xyz' not in alphabet)
+
+alphabet = 'abcdefghijklmnopqrstuvwxyz'
+del alphabet[0]
+print(alphabet)
+alphabet.append("A")
+alphabet.insert(1, "q")
+
+alphabet = "A" + alphabet
+alphabet = alphabet + "Z"
+print(alphabet)
+
+print(min('aAbBcdZz'))
+print(max('aAbBcdZz'))
+
+t = 'The Knight who say "Ni!"'
+print("[" + min(t) + "]")
+
+t = [0, 1, 2]
+print(min(t))
+
+t = 'The Knight who say "Ni!"'
+print("[" + max(t) + "]")
+
+t = [0, 1, 2]
+print(max(t))
+
+print('aAbBcdZz'.index('b'))
+print('aAbBcdZz'.index('Z'))
+print('aAbBcdZz'.index('A'))
+#print('aAbBcdZz'.index('M'))
+
+str_var = "abcdefghi"
+#str_var[0] = 'b'
+print(str_var)
+list_var = list(str_var)
+print(list_var)
+
+print('abcdefg'.count("a"))
+print('abcdefg'.count("f"))'''
 
